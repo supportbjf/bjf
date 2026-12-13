@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budhia Janakalyan Foundation — Social Welfare, Events, Donation & Member Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .hero-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #activePrintZone, #activePrintZone * { visibility: visible !important; }
+      #activePrintZone {
+        position: fixed !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-emerald-950 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800/60">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span>Dedicated to Social Welfare, Education, Healthcare & Humanitarian Service</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openJoinPage()" class="hover:text-amber-300 transition font-bold text-amber-300 underline">
+          Join Member
+        </button>
+        <button onclick="openPortalModal('member')" class="hover:text-amber-300 transition font-semibold text-emerald-200">
+          Member Login
+        </button>
+        <button onclick="openPortalModal('admin')" class="hover:text-amber-300 transition font-bold text-emerald-300">
+          Admin Panel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" onclick="showMainHome()" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-900 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+          BJF
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Budhia Janakalyan Foundation</span>
+          <span class="block text-[11px] font-medium text-emerald-700 tracking-wide uppercase">Service to Humanity</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#about" onclick="showMainHome()" class="hover:text-emerald-700 transition">Home</a>
+        <a href="#objectives" onclick="showMainHome()" class="hover:text-emerald-700 transition">12 Objectives</a>
+        <a href="#events-gallery" onclick="showMainHome()" class="hover:text-emerald-700 transition">Events & Media</a>
+        <a href="#donation-main" onclick="showMainHome()" class="hover:text-emerald-700 transition">Donate</a>
+        <button onclick="openJoinPage()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 px-4 py-2 rounded-lg font-extrabold shadow-sm transition">
+          Join Member
+        </button>
+        <button onclick="openPortalModal('member')" class="text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-lg font-bold transition">
+          Member Login
+        </button>
+        <button onclick="openPortalModal('admin')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 px-3.5 py-2 rounded-lg font-bold shadow-sm transition">
+          Admin Panel
+        </button>
+      </nav>
+
+      <div class="flex lg:hidden items-center gap-1.5">
+        <button onclick="openJoinPage()" class="bg-amber-400 text-emerald-950 text-xs font-extrabold px-2.5 py-1.5 rounded-lg">
+          Join
+        </button>
+        <button onclick="openPortalModal('member')" class="bg-emerald-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          Login
+        </button>
+        <button onclick="openPortalModal('admin')" class="bg-slate-900 text-amber-300 text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN HOME PAGE VIEW ==================== -->
+  <main id="mainHomeView">
+    <!-- Hero Section -->
+    <section id="about" class="hero-pattern text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 bg-emerald-800/80 border border-emerald-600/50 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              <span>Empowering Communities • Transforming Lives</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+              Budhia Janakalyan <span class="text-amber-400">Foundation</span>
+            </h1>
+            <p class="text-emerald-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+              Committed to uplifting marginalized communities through inclusive education from KG to PG, vocational skill training, free healthcare & animal welfare, hunger eradication, disaster relief, and dignified shelter for the elderly and destitute.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="openJoinPage()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                <span>Join Member (Open Registration Page)</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <a href="#donation-main" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold px-5 py-3.5 rounded-xl transition">
+                Support & Donate
+              </a>
+            </div>
+          </div>
+
+          <!-- Facebook QR Card in Hero -->
+          <div class="lg:col-span-5">
+            <div class="bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border border-emerald-100 max-w-md mx-auto">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-slate-900 text-sm">Official Facebook Page</h3>
+                    <p class="text-xs text-slate-500">Scan Barcode or Click to Follow</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">Official</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div class="bg-slate-50 p-3 rounded-xl border-2 border-dashed border-emerald-300 shrink-0">
+                  <img
+                    src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EFSW7jDW1%2F&color=064e3b"
+                    alt="Budhia Janakalyan Foundation Facebook QR Code"
+                    class="w-32 h-32 rounded-lg"
+                  />
+                </div>
+                <div class="space-y-3 text-center sm:text-left">
+                  <p class="text-xs text-slate-600 leading-relaxed">
+                    Scan the QR barcode to stay updated on our relief camps, health drives, and educational programs.
+                  </p>
+                  <a
+                    href="https://www.facebook.com/share/1EFSW7jDW1/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow transition"
+                  >
+                    Follow on Facebook
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyText('https://www.facebook.com/share/1EFSW7jDW1/', 'Facebook link copied!')"
+                    class="w-full text-[11px] font-semibold text-slate-500 hover:text-emerald-700 transition"
+                  >
+                    Copy Page Link
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Core Objectives Section -->
+    <section id="objectives" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Memorandum of Objectives</span>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-900">Our 12 Core Social Welfare Objectives</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">01</span>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Inclusive Education</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To spread education amongst the minorities and disadvantaged groups as poor children, orphan children, dropout children, street children, working children, rural women, and physically challenged children.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">02</span>
+            <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full">Youth Empowerment</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To provide various skill training to the youth of economically backward and marginalized sections of the Indian society.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">03</span>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Higher Learning</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To run educational institution(s) from KG to PG level.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">04</span>
+            <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Practical Skills</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To establish and operate schools and skill development courses for the purpose of imparting education and practical skills to individuals.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">05</span>
+            <span class="text-[11px] font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Health & Animal Care</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To maintain and operate schools, computer coaching centers, all kinds of educations including online plus offline, hospitals, clinics, ambulances, medical diagnostic centers, dispensaries, laboratories etc. to provide better medical facilities to the people as well as bird, animals.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">06</span>
+            <span class="text-[11px] font-semibold text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full">Hunger & Relief</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To provide all necessary relief to the people affected during natural calamities and provide free meals to the poor, needy, hungry people. To provide nutritious food to malnourished people, to kill hunger and to eradicate malnutrition.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">07</span>
+            <span class="text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full">Sports & Upliftment</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To provide services to the poorest of the poor to encourage and carry out developmental activities for the needy and weaker sections of the society and train them for sports.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">08</span>
+            <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Guidance & Veterans</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To advancement and promotion of education, learning and skills development amongst individuals and businesses, guidance for career choices, relief to victims of natural and manmade disasters, and benefit of veterans of the Armed Forces, war widows and their dependents.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">09</span>
+            <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full">Medical & Marriage Aid</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To provide relief to the sick and needy for treatment operation, shelter for the homeless, relief rate medical diagnostic centers, marriage help to poor needy girl, honor socially useful people, establish a free food court and collaborate with other NGOs.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">10</span>
+            <span class="text-[11px] font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">Food & Medicine</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To give, provide and/or render food, medicine to needy people.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center">11</span>
+            <span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">Shelters & Heritage</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed">To establish and run shelters for the elderly, destitute, mentally handicapped, widows, orphans etc. and promote commerce, art, science, sports, education, research, social welfare, religion, charity, and protection of environment.</p>
+        </div>
+        <div class="bg-gradient-to-br from-emerald-800 to-teal-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="w-8 h-8 rounded-lg bg-amber-400 text-emerald-950 font-extrabold text-xs flex items-center justify-center">12</span>
+              <span class="text-[11px] font-bold text-amber-300 bg-white/10 px-2.5 py-0.5 rounded-full">Core Mission</span>
+            </div>
+            <p class="text-base font-bold leading-relaxed">All the above points promote holistic Social Welfare.</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-emerald-200">
+            <span>Budhia Janakalyan Foundation</span>
+            <button onclick="openJoinPage()" class="text-amber-300 font-bold hover:underline">Join Member →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EVENTS PHOTO & VIDEO GALLERY SECTION ==================== -->
+    <section id="events-gallery" class="py-16 bg-white border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Activities & Field Work</span>
+            <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold text-slate-900">Events Photo & Video Gallery</h2>
+            <p class="mt-2 text-sm text-slate-600">Recent social welfare programs, relief distributions, health camps, and community events.</p>
+          </div>
+          <button onclick="openPortalModal('admin')" class="bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-bold px-4 py-2.5 rounded-xl shadow transition flex items-center gap-2">
+            <span>+ Upload Event Photo / Video (Admin)</span>
+          </button>
+        </div>
+
+        <div id="eventsGalleryGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated from LocalStorage + default sample event -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN PAGE DONATION ACCOUNT DETAILS & BARCODE SECTION ==================== -->
+    <section id="donation-main" class="py-16 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-300 bg-white/10 px-3.5 py-1 rounded-full">Support Humanitarian Work</span>
+          <h2 class="mt-3 text-2xl sm:text-4xl font-extrabold">Donate to Budhia Janakalyan Foundation</h2>
+          <p class="mt-3 text-sm sm:text-base text-emerald-100">
+            Your contribution directly supports free meals, education for underprivileged children, medical aid, and disaster relief.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Bank Account Details Card -->
+          <div class="lg:col-span-7 bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl border border-emerald-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Direct Bank Transfer (NEFT / IMPS / RTGS)</span>
+                  <h3 class="text-xl font-extrabold text-slate-900 mt-1.5">Official Bank Account Details</h3>
+                </div>
+                <button onclick="openPortalModal('admin')" class="text-[11px] font-bold text-slate-500 hover:text-emerald-700 underline">
+                  Edit in Admin
+                </button>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                  <span class="block text-[10px] font-bold text-slate-500 uppercase">Account Holder Name</span>
+                  <span id="dispAccName" class="font-extrabold text-slate-900">BUDHIA JANAKALYAN FOUNDATION</span>
+                </div>
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                  <span class="block text-[10px] font-bold text-slate-500 uppercase">Bank Name & Branch</span>
+                  <span id="dispBankName" class="font-extrabold text-slate-900">State Bank of India (English Bazar, Malda)</span>
+                </div>
+                <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[10px] font-bold text-emerald-800 uppercase">Account Number</span>
+                    <span id="dispAccNo" class="font-extrabold text-base text-emerald-950 tracking-wider">4200123456789</span>
+                  </div>
+                  <button onclick="copyText(document.getElementById('dispAccNo').textContent, 'Account Number copied!')" class="text-xs font-bold bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg hover:bg-emerald-800">
+                    Copy
+                  </button>
+                </div>
+                <div class="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[10px] font-bold text-emerald-800 uppercase">IFSC Code</span>
+                    <span id="dispIfsc" class="font-extrabold text-base text-emerald-950 tracking-wider">SBIN0000129</span>
+                  </div>
+                  <button onclick="copyText(document.getElementById('dispIfsc').textContent, 'IFSC Code copied!')" class="text-xs font-bold bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg hover:bg-emerald-800">
+                    Copy
+                  </button>
+                </div>
+                <div class="sm:col-span-2 bg-amber-50 p-3.5 rounded-xl border border-amber-200 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-[10px] font-bold text-amber-900 uppercase">Official UPI ID (GPay / PhonePe / Paytm / BHIM)</span>
+                    <span id="dispUpiId" class="font-extrabold text-base text-slate-900">Support.bjf@okicici</span>
+                  </div>
+                  <button onclick="copyText(document.getElementById('dispUpiId').textContent, 'UPI ID copied!')" class="text-xs font-bold bg-amber-400 text-emerald-950 px-3 py-1.5 rounded-lg hover:bg-amber-300">
+                    Copy UPI
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <span>After donation, email screenshot to <strong>Support.bjf@gmail.com</strong> for receipt.</span>
+              <button onclick="openJoinPage()" class="text-emerald-700 font-extrabold hover:underline">Register as Donor / Member →</button>
+            </div>
+          </div>
+
+          <!-- Donation QR Barcode Card -->
+          <div class="lg:col-span-5 bg-white text-slate-900 rounded-2xl p-6 sm:p-8 shadow-2xl border border-emerald-200 flex flex-col items-center justify-between text-center">
+            <div class="w-full">
+              <span class="text-[11px] font-extrabold uppercase text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full">Instant UPI Donation</span>
+              <h3 class="text-xl font-extrabold text-slate-900 mt-2">Scan Barcode to Donate</h3>
+              <p class="text-xs text-slate-500 mt-1">Enter custom amount below to generate instant QR</p>
+            </div>
+
+            <!-- Custom Amount Input for Main Page QR -->
+            <div class="w-full max-w-xs my-3">
+              <div class="flex items-center gap-2">
+                <input type="number" id="mainDonateAmtInput" value="500" min="1" oninput="updateMainDonationQr()" placeholder="Amount (₹)" class="w-full rounded-xl border-2 border-emerald-400 px-3 py-2 text-center font-extrabold text-base text-slate-900 focus:outline-none" />
+                <button onclick="updateMainDonationQr()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shrink-0">
+                  Update QR
+                </button>
+              </div>
+              <div class="flex justify-center gap-1.5 mt-2">
+                <button onclick="document.getElementById('mainDonateAmtInput').value=100; updateMainDonationQr()" class="text-[11px] font-bold bg-slate-100 hover:bg-emerald-100 px-2.5 py-1 rounded">₹100</button>
+                <button onclick="document.getElementById('mainDonateAmtInput').value=500; updateMainDonationQr()" class="text-[11px] font-bold bg-slate-100 hover:bg-emerald-100 px-2.5 py-1 rounded">₹500</button>
+                <button onclick="document.getElementById('mainDonateAmtInput').value=1000; updateMainDonationQr()" class="text-[11px] font-bold bg-slate-100 hover:bg-emerald-100 px-2.5 py-1 rounded">₹1000</button>
+                <button onclick="document.getElementById('mainDonateAmtInput').value=2500; updateMainDonationQr()" class="text-[11px] font-bold bg-slate-100 hover:bg-emerald-100 px-2.5 py-1 rounded">₹2500</button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-2xl border-2 border-dashed border-emerald-500">
+              <img
+                id="mainDonationQrImg"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi%3A%2F%2Fpay%3Fpa%3DSupport.bjf%40okicici%26pn%3DBudhia%2520Janakalyan%2520Foundation%26am%3D500%26cu%3DINR&color=064e3b"
+                alt="Donation UPI Barcode"
+                class="w-40 h-40 rounded-xl mx-auto"
+              />
+            </div>
+
+            <div class="mt-3">
+              <p class="text-sm font-extrabold text-emerald-900" id="mainQrLabel">Scan to Pay ₹500</p>
+              <p class="text-[11px] text-slate-500">Supports PhonePe, Google Pay, Paytm & All UPI Apps</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DEDICATED JOIN MEMBER PAGE VIEW (OPENS ON CLICKING "JOIN MEMBER") ==================== -->
+  <section id="joinMemberPageView" class="hidden py-10 sm:py-14 bg-emerald-50/80 min-h-screen">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Back Navigation Bar -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="showMainHome()" class="inline-flex items-center gap-2 text-xs font-extrabold text-emerald-900 bg-white hover:bg-emerald-100 border border-emerald-200 px-4 py-2.5 rounded-xl shadow-sm transition">
+          ← Back to Main Website
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="openPortalModal('member')" class="text-xs font-bold text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-3.5 py-2 rounded-xl transition">
+            Member Login
+          </button>
+          <a href="https://docs.google.com/spreadsheets/d/1cLloHlxr5oTWEUXiBQmFcT36UdUHXL05v550FyHUovk/edit" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-slate-700 bg-white border border-slate-200 px-3.5 py-2 rounded-xl transition">
+            Google Sheet ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="h-3 bg-gradient-to-r from-emerald-700 via-teal-600 to-amber-500"></div>
+
+        <div class="p-6 sm:p-8 border-b border-slate-100">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+            New Member Registration Portal
+          </span>
+          <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Budhia Janakalyan Foundation — Member Form
+          </h2>
+          <p class="mt-1.5 text-sm text-slate-600">
+            Fill out your details, select Donation Total Amount (Pay Full or Partial with automatic Due calculation), generate your payment QR, and get your <strong>Login ID (Email)</strong>, <strong>Password (Mobile No.)</strong> & <strong>ID Card</strong>.
+          </p>
+        </div>
+
+        <form id="memberForm" class="p-6 sm:p-8 space-y-6">
+          <!-- Photo Upload -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5">
+            <label class="block text-sm font-bold text-slate-800 mb-3">
+              Member Passport Photo <span class="text-red-500">*</span>
+              <span class="block text-xs font-normal text-slate-500 mt-0.5">Upload a clear front-facing photo (JPG, PNG) for your official ID Card</span>
+            </label>
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="w-24 h-28 rounded-xl bg-white border-2 border-dashed border-emerald-400 flex flex-col items-center justify-center overflow-hidden shrink-0 text-center p-1">
+                <img id="photoPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover rounded-lg" />
+                <div id="photoPlaceholder" class="text-slate-400 flex flex-col items-center">
+                  <svg class="w-7 h-7 text-emerald-600 mb-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                  <span class="text-[10px] font-semibold">No Photo</span>
+                </div>
+              </div>
+              <div class="flex-1 space-y-2 text-center sm:text-left">
+                <label for="memberPhoto" class="inline-flex items-center gap-2 cursor-pointer bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm transition">
+                  <span>Choose / Attach Photo</span>
+                </label>
+                <input type="file" id="memberPhoto" accept="image/*" required class="hidden" />
+                <p id="photoFileName" class="text-xs text-slate-500">Accepted formats: JPG, PNG</p>
+                <button type="button" id="removePhotoBtn" onclick="clearPhoto()" class="hidden text-xs font-semibold text-rose-600 hover:underline">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Name & Gender -->
+          <div class="grid sm:grid-cols-3 gap-5">
+            <div class="sm:col-span-2">
+              <label for="fullName" class="block text-sm font-bold text-slate-800 mb-1.5">1. Full Name <span class="text-red-500">*</span></label>
+              <input type="text" id="fullName" required placeholder="Enter full name" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label for="gender" class="block text-sm font-bold text-slate-800 mb-1.5">Gender <span class="text-red-500">*</span></label>
+              <select id="gender" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- C/O & DOB -->
+          <div class="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="careOf" class="block text-sm font-bold text-slate-800 mb-1.5">2. C/O (Father's / Husband's Name) <span class="text-red-500">*</span></label>
+              <input type="text" id="careOf" required placeholder="Enter C/O name" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label for="dob" class="block text-sm font-bold text-slate-800 mb-1.5">3. Date of Birth (DOB) <span class="text-red-500">*</span></label>
+              <input type="date" id="dob" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <!-- Address -->
+          <div class="pt-2 border-t border-slate-100">
+            <h3 class="text-sm font-extrabold text-emerald-800 uppercase tracking-wide mb-4">4. Address Details</h3>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="village" class="block text-xs font-bold text-slate-700 mb-1.5">Village (Vill) <span class="text-red-500">*</span></label>
+                <input type="text" id="village" required placeholder="Village name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="postOffice" class="block text-xs font-bold text-slate-700 mb-1.5">Post Office (PO) <span class="text-red-500">*</span></label>
+                <input type="text" id="postOffice" required placeholder="Post Office" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="policeStation" class="block text-xs font-bold text-slate-700 mb-1.5">Police Station (PS) <span class="text-red-500">*</span></label>
+                <input type="text" id="policeStation" required placeholder="Police Station" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="block" class="block text-xs font-bold text-slate-700 mb-1.5">Block <span class="text-red-500">*</span></label>
+                <input type="text" id="block" required placeholder="Block" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="district" class="block text-xs font-bold text-slate-700 mb-1.5">District <span class="text-red-500">*</span></label>
+                <input type="text" id="district" required placeholder="District" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+              <div>
+                <label for="pinCode" class="block text-xs font-bold text-slate-700 mb-1.5">PIN Code <span class="text-red-500">*</span></label>
+                <input type="text" id="pinCode" required pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN Code" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile, Email, Member Type & Blood Group -->
+          <div class="pt-2 border-t border-slate-100 grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="mobileNo" class="block text-sm font-bold text-slate-800 mb-1.5">5. Mobile No (Password) <span class="text-red-500">*</span></label>
+              <input type="tel" id="mobileNo" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile no" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label for="emailId" class="block text-sm font-bold text-slate-800 mb-1.5">6. Email ID (Login ID) <span class="text-red-500">*</span></label>
+              <input type="email" id="emailId" required placeholder="example@gmail.com" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label for="memberType" class="block text-sm font-bold text-slate-800 mb-1.5">7. Membership Type <span class="text-red-500">*</span></label>
+              <select id="memberType" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                <option value="General Member">General Member</option>
+                <option value="Active Volunteer">Active Volunteer</option>
+                <option value="Life Member">Life Member</option>
+                <option value="Executive Member">Executive Member</option>
+              </select>
+            </div>
+            <div>
+              <label for="bloodGroup" class="block text-sm font-bold text-slate-800 mb-1.5">8. Blood Group & Occupation</label>
+              <div class="grid grid-cols-3 gap-2">
+                <select id="bloodGroup" class="rounded-xl border border-slate-300 px-2.5 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+                <input type="text" id="occupation" placeholder="Occupation" class="col-span-2 rounded-xl border border-slate-300 px-3 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- DONATION & PAYMENT CALCULATOR BOX -->
+          <div class="pt-4 border-t border-slate-200">
+            <div class="bg-gradient-to-br from-emerald-50 via-teal-50/70 to-amber-50/60 border-2 border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                    9. Donation & Payment Box
+                  </span>
+                  <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+                    Donation Total, Full/Partial Pay & QR
+                  </h3>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-600 mr-1">Quick Select:</span>
+                <button type="button" onclick="setQuickDonation(100)" class="text-xs font-bold bg-white hover:bg-emerald-700 hover:text-white text-emerald-800 border border-emerald-300 px-3 py-1 rounded-lg transition">₹100</button>
+                <button type="button" onclick="setQuickDonation(250)" class="text-xs font-bold bg-white hover:bg-emerald-700 hover:text-white text-emerald-800 border border-emerald-300 px-3 py-1 rounded-lg transition">₹250</button>
+                <button type="button" onclick="setQuickDonation(500)" class="text-xs font-bold bg-white hover:bg-emerald-700 hover:text-white text-emerald-800 border border-emerald-300 px-3 py-1 rounded-lg transition">₹500</button>
+                <button type="button" onclick="setQuickDonation(1000)" class="text-xs font-bold bg-white hover:bg-emerald-700 hover:text-white text-emerald-800 border border-emerald-300 px-3 py-1 rounded-lg transition">₹1,000</button>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="donationTotalAmount" class="block text-xs font-extrabold text-slate-800 uppercase mb-1.5">
+                    Donation Total Amount (₹) <span class="text-red-500">*</span>
+                  </label>
+                  <input type="number" id="donationTotalAmount" min="0" value="100" required oninput="recalculateDonation()" class="w-full rounded-xl border-2 border-emerald-300 bg-white px-4 py-3 text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold text-slate-800 uppercase mb-1.5">Payment Option <span class="text-red-500">*</span></label>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="btnPayFull" onclick="setPaymentMode('full')" class="py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-emerald-700 bg-emerald-700 text-white shadow-sm transition">
+                      Pay Full Amount
+                    </button>
+                    <button type="button" id="btnPayPartial" onclick="setPaymentMode('partial')" class="py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-amber-500 transition">
+                      Partial Payment
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="donationPayAmount" class="block text-xs font-extrabold text-emerald-900 uppercase mb-1.5">Pay Amount Now (₹) <span class="text-red-500">*</span></label>
+                  <input type="number" id="donationPayAmount" min="0" value="100" required readonly oninput="recalculateDonation()" class="w-full rounded-xl border-2 border-emerald-500 bg-emerald-50/70 px-4 py-3 text-base font-extrabold text-emerald-900 focus:outline-none" />
+                  <span id="payModeHelper" class="block text-[11px] text-emerald-700 font-semibold mt-1">Paying 100% of total donation amount</span>
+                </div>
+
+                <div>
+                  <label for="donationDueAmount" class="block text-xs font-extrabold text-slate-700 uppercase mb-1.5">Remaining Due Amount (₹)</label>
+                  <div class="relative">
+                    <input type="number" id="donationDueAmount" value="0" readonly class="w-full rounded-xl border-2 border-slate-300 bg-slate-100 px-4 py-3 text-base font-extrabold text-slate-700" />
+                    <span id="dueStatusBadge" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">NO DUE</span>
+                  </div>
+                  <span id="dueHelperText" class="block text-[11px] text-slate-500 mt-1">Full amount settled</span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-emerald-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1.5 text-center sm:text-left">
+                  <button type="button" onclick="generateDonationQr()" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs px-5 py-3 rounded-xl shadow transition inline-flex items-center gap-2">
+                    <span>Calculate Amount & Generate Pay QR</span>
+                  </button>
+                  <p class="text-[11px] text-slate-600">Scan QR with any UPI app to pay the calculated amount.</p>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-emerald-600 shadow-md flex items-center gap-3.5 shrink-0">
+                  <img id="donationPayQrImg" src="" alt="Payment QR Code" class="w-24 h-24 rounded-lg border border-slate-200" />
+                  <div class="text-xs space-y-1">
+                    <span class="inline-block text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">SCAN TO PAY</span>
+                    <p class="font-extrabold text-slate-900 text-base" id="qrPayAmountLabel">Pay: ₹100</p>
+                    <p class="text-[11px] font-bold text-rose-600" id="qrDueAmountLabel">Due: ₹0</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-4">
+            <button type="submit" id="submitBtn" class="w-full sm:w-auto bg-emerald-700 hover:bg-emerald-800 disabled:opacity-60 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+              <span id="submitBtnText">Submit & Generate ID Card</span>
+              <svg id="submitSpinner" class="hidden animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+            <button type="reset" onclick="resetFormAndDonation()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION SUCCESS + CREDENTIALS + PAYMENT QR + ID CARD MODAL -->
+  <div id="successModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-5 my-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Registration & Payment Summary</h3>
+          <p class="text-xs text-emerald-700 font-semibold">Save your Member Login ID, Password & Official ID Card</p>
+        </div>
+        <button onclick="closeSuccessModal()" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">✕</button>
+      </div>
+
+      <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Member Login Credentials</span>
+          <span class="text-[11px] font-bold bg-emerald-700 text-white px-2.5 py-0.5 rounded-full" id="credMemberNo">BJKF-0001</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2.5 pt-1 text-xs">
+          <div class="bg-white p-2.5 rounded-lg border border-amber-200">
+            <span class="block text-[10px] font-bold text-slate-500 uppercase">Login ID (Email)</span>
+            <span id="credEmail" class="font-extrabold text-slate-900 break-all">user@gmail.com</span>
+          </div>
+          <div class="bg-white p-2.5 rounded-lg border border-amber-200">
+            <span class="block text-[10px] font-bold text-slate-500 uppercase">Password (Mobile No.)</span>
+            <span id="credPassword" class="font-extrabold text-slate-900">9800000000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 flex items-center justify-between gap-4">
+        <div class="space-y-1 text-xs">
+          <p class="font-extrabold text-emerald-950 uppercase">Donation Payment Breakdown</p>
+          <p class="text-slate-700">Total Donation: <strong id="modalTotalFee">₹100</strong></p>
+          <p class="text-emerald-800">Pay Amount: <strong id="modalPaidAmt">₹100</strong></p>
+          <p class="text-rose-700">Due Amount: <strong id="modalDueAmt">₹0</strong></p>
+        </div>
+        <div class="text-center shrink-0">
+          <img id="modalPayQr" src="" alt="Scan to Pay" class="w-20 h-20 rounded-lg border border-emerald-400 bg-white p-1 mx-auto" />
+          <span class="block text-[10px] font-extrabold text-emerald-900 mt-1">Scan QR to Pay</span>
+        </div>
+      </div>
+
+      <div id="successCardWrapper"></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+        <button onclick="downloadCardPng('successCardWrapper')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow transition">Download ID</button>
+        <button onclick="printCard('successCardWrapper')" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow transition">Print ID</button>
+        <button onclick="closeSuccessModal(); openPortalModal('member')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-3 rounded-xl shadow transition">Member Login</button>
+        <a id="mailtoFallback" href="mailto:Support.bjf@gmail.com" class="bg-amber-400 hover:bg-amber-300 text-emerald-950 text-xs font-bold py-2.5 px-3 rounded-xl text-center transition flex items-center justify-center">Email Copy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBER LOGIN & ADMIN PANEL MODAL -->
+  <div id="portalModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-5xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="tabMemberBtn" onclick="switchPortalTab('member')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-600 text-white">
+            Member Login Panel
+          </button>
+          <button id="tabAdminBtn" onclick="switchPortalTab('admin')" class="px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-slate-800 text-slate-300 hover:text-white">
+            Admin Panel
+          </button>
+        </div>
+        <button onclick="closePortalModal()" class="text-slate-400 hover:text-white p-1 rounded-lg">✕</button>
+      </div>
+
+      <!-- 1. MEMBER LOGIN PANEL -->
+      <div id="memberPanelView" class="p-5 sm:p-8 max-h-[85vh] overflow-y-auto">
+        <div id="memberLoginBox" class="max-w-md mx-auto space-y-5 py-4">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Member Self-Service Portal</span>
+            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">Member Login</h3>
+            <p class="text-xs text-slate-500 mt-1">Login with your registered <strong>Email ID</strong> and <strong>Mobile Number</strong></p>
+          </div>
+          <form id="memberLoginForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Member ID (Registered Email)</label>
+              <input type="email" id="loginMemberEmail" required placeholder="Enter registered email" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password (Registered Mobile No.)</label>
+              <input type="password" id="loginMemberMobile" required placeholder="10-digit mobile number" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+            <p id="memberLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200"></p>
+            <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
+              Login to Member Dashboard
+            </button>
+          </form>
+        </div>
+
+        <div id="memberDashboardBox" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span class="text-xs font-bold text-emerald-700 uppercase">Welcome, Registered Member</span>
+              <h3 id="dashMemberName" class="text-xl sm:text-2xl font-extrabold text-slate-900">Member Name</h3>
+            </div>
+            <button onclick="logoutMember()" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3.5 py-2 rounded-lg border border-rose-200">Logout</button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Donation Total</span>
+              <p id="dashTotalFee" class="text-xl font-extrabold text-slate-900 mt-1">₹0</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+              <span class="text-[11px] font-bold text-emerald-700 uppercase">Paid Amount</span>
+              <p id="dashPaidAmount" class="text-xl font-extrabold text-emerald-800 mt-1">₹0</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+              <span class="text-[11px] font-bold text-rose-700 uppercase">Due Amount</span>
+              <p id="dashDueAmount" class="text-xl font-extrabold text-rose-700 mt-1">₹0</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <span class="text-[11px] font-bold text-amber-800 uppercase">Payment Status</span>
+              <p id="dashPayStatus" class="text-sm font-extrabold text-amber-900 mt-1.5">Pending</p>
+            </div>
+          </div>
+
+          <div id="memberDuePayBox" class="hidden bg-rose-50 border-2 border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-extrabold uppercase bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Pay Remaining Due</span>
+              <h4 class="text-base font-extrabold text-slate-900">Scan QR to Pay Due Amount: <span id="dashDueQrAmt" class="text-rose-700">₹0</span></h4>
+              <p class="text-xs text-slate-600">Once paid, Admin will confirm receipt to update your ID Card to <strong>PAYMENT RECEIVED</strong>.</p>
+            </div>
+            <img id="dashDueQrImg" src="" alt="Due Payment QR" class="w-24 h-24 rounded-xl border border-rose-300 bg-white p-1 shrink-0" />
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 items-center bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div class="md:col-span-7" id="memberDashCardWrapper"></div>
+            <div class="md:col-span-5 space-y-3">
+              <h4 class="font-extrabold text-slate-900 text-base">Official Membership ID Card</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">Your ID Card displays <strong>✔ PAYMENT RECEIVED</strong> along with your paid donation amount.</p>
+              <div class="flex flex-col gap-2.5 pt-2">
+                <button onclick="downloadCardPng('memberDashCardWrapper')" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition">Download ID Card (PNG)</button>
+                <button onclick="printCard('memberDashCardWrapper')" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-3 px-4 rounded-xl shadow transition">Print ID Card</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. ADMIN MANAGEMENT PANEL (MEMBERS + EVENTS PHOTO/VIDEO UPLOAD + DONATION ACCOUNT SETTINGS) -->
+      <div id="adminPanelView" class="hidden p-5 sm:p-8 max-h-[85vh] overflow-y-auto">
+        <div id="adminLoginBox" class="max-w-md mx-auto space-y-5 py-4">
+          <div class="text-center">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-3 py-1 rounded-full">Authorized Access Only</span>
+            <h3 class="mt-2 text-2xl font-extrabold text-slate-900">Admin Panel Login</h3>
+            <p class="text-xs text-slate-500 mt-1">Default Admin ID: <strong>Support.bjf@gmail.com</strong> | Pass: <strong>admin123</strong></p>
+          </div>
+          <form id="adminLoginForm" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Admin Email / ID</label>
+              <input type="text" id="adminUserInput" required value="Support.bjf@gmail.com" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
+              <input type="password" id="adminPassInput" required placeholder="Enter admin password" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-slate-800" />
+            </div>
+            <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200"></p>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-3 rounded-xl shadow transition">
+              Open Admin Dashboard
+            </button>
+          </form>
+        </div>
+
+        <div id="adminDashboardBox" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span class="text-xs font-bold text-emerald-700 uppercase">Budhia Janakalyan Foundation</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Admin Control Center</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="switchAdminSubTab('members')" id="subTabMembersBtn" class="text-xs font-extrabold px-3 py-2 rounded-lg bg-emerald-700 text-white">Members & Fees</button>
+              <button onclick="switchAdminSubTab('events')" id="subTabEventsBtn" class="text-xs font-extrabold px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Upload Event Photo/Video</button>
+              <button onclick="switchAdminSubTab('bank')" id="subTabBankBtn" class="text-xs font-extrabold px-3 py-2 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Donation Bank & UPI</button>
+              <button onclick="logoutAdmin()" class="text-xs font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-lg border border-rose-200">Logout</button>
+            </div>
+          </div>
+
+          <!-- SUB-TAB A: MEMBERS & PAYMENTS -->
+          <div id="adminSubMembers" class="space-y-5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <span class="text-[11px] font-bold text-slate-500 uppercase">Total Members</span>
+                <p id="adminStatMembers" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+              </div>
+              <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <span class="text-[11px] font-bold text-blue-700 uppercase">Donation Pledged</span>
+                <p id="adminStatFee" class="text-2xl font-extrabold text-blue-900 mt-1">₹0</p>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                <span class="text-[11px] font-bold text-emerald-700 uppercase">Total Received</span>
+                <p id="adminStatPaid" class="text-2xl font-extrabold text-emerald-800 mt-1">₹0</p>
+              </div>
+              <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+                <span class="text-[11px] font-bold text-rose-700 uppercase">Total Due</span>
+                <p id="adminStatDue" class="text-2xl font-extrabold text-rose-700 mt-1">₹0</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Search by Name, Member ID, Email, or Mobile..." class="w-full sm:w-80 rounded-xl border border-slate-300 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              <a href="https://docs.google.com/spreadsheets/d/1cLloHlxr5oTWEUXiBQmFcT36UdUHXL05v550FyHUovk/edit" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-2 rounded-lg">Open Google Sheet ↗</a>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-700 uppercase font-extrabold border-b border-slate-200">
+                    <th class="p-3">Member ID</th>
+                    <th class="p-3">Name & Login</th>
+                    <th class="p-3">Details</th>
+                    <th class="p-3">Total (₹)</th>
+                    <th class="p-3">Paid (₹)</th>
+                    <th class="p-3">Due (₹)</th>
+                    <th class="p-3">Status</th>
+                    <th class="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminMembersTbody" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUB-TAB B: UPLOAD EVENT PHOTO OR VIDEO -->
+          <div id="adminSubEvents" class="hidden space-y-6">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-5 space-y-4">
+              <h4 class="font-extrabold text-slate-900 text-base">Add New Event Photo or Video to Main Website</h4>
+              <form id="adminEventForm" class="grid sm:grid-cols-2 gap-4 text-xs">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Event Title <span class="text-red-500">*</span></label>
+                  <input type="text" id="eventTitleInput" required placeholder="e.g., Free Winter Blanket Distribution Camp" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Event Date & Location <span class="text-red-500">*</span></label>
+                  <input type="text" id="eventDateLocInput" required placeholder="e.g., 12 Dec 2026 • Budhia, Malda" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Media Type <span class="text-red-500">*</span></label>
+                  <select id="eventMediaType" onchange="toggleEventMediaInput()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white">
+                    <option value="photo">Upload Event Photo (JPG/PNG)</option>
+                    <option value="video_file">Upload Short Video File (MP4/WebM)</option>
+                    <option value="video_link">YouTube / Facebook Video Link</option>
+                  </select>
+                </div>
+                <div id="eventFileBox">
+                  <label class="block font-bold text-slate-700 mb-1">Choose Photo or Video File <span class="text-red-500">*</span></label>
+                  <input type="file" id="eventMediaFile" accept="image/*,video/*" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+                </div>
+                <div id="eventLinkBox" class="hidden">
+                  <label class="block font-bold text-slate-700 mb-1">Paste YouTube / Video URL <span class="text-red-500">*</span></label>
+                  <input type="url" id="eventVideoUrlInput" placeholder="https://www.youtube.com/watch?v=..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">Event Description</label>
+                  <textarea id="eventDescInput" rows="2" placeholder="Write brief details about this event..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm bg-white"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl shadow">
+                    Publish Event to Main Page
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div>
+              <h4 class="font-extrabold text-slate-900 text-sm mb-3">Published Events List</h4>
+              <div id="adminEventsList" class="grid sm:grid-cols-2 gap-4"></div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB C: DONATION BANK ACCOUNT & UPI SETTINGS -->
+          <div id="adminSubBank" class="hidden">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-2xl space-y-4">
+              <h4 class="font-extrabold text-slate-900 text-base">Edit Main Page Donation Account & UPI Barcode</h4>
+              <form id="adminBankForm" class="grid sm:grid-cols-2 gap-4 text-xs">
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">Account Holder Name</label>
+                  <input type="text" id="editBankAccName" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">Bank Name & Branch</label>
+                  <input type="text" id="editBankName" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Account Number</label>
+                  <input type="text" id="editBankAccNo" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">IFSC Code</label>
+                  <input type="text" id="editBankIfsc" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block font-bold text-slate-700 mb-1">UPI ID (Auto-updates all Donation QR Barcodes)</label>
+                  <input type="text" id="editBankUpi" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-2.5 rounded-xl shadow">
+                    Save Account & Update QR Barcode
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Edit Payment Modal -->
+  <div id="adminEditModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h4 class="font-extrabold text-slate-900 text-base">Update Donation & Payment</h4>
+        <button onclick="closeAdminEditModal()" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <p class="font-bold text-emerald-800" id="editModalMemberTitle">Member: -</p>
+        <input type="hidden" id="editMemberIdHidden" />
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Donation Total Amount (₹)</label>
+          <input type="number" id="editFeeInput" min="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Paid Amount (₹)</label>
+          <input type="number" id="editPaidInput" min="0" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button onclick="markFullPaidQuick()" type="button" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-3 py-2 rounded-lg">Mark Full Paid</button>
+          <button onclick="saveAdminPaymentUpdate()" type="button" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-lg shadow">Save & Sync</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin View Member ID Card Modal -->
+  <div id="adminCardViewModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <h4 class="font-extrabold text-slate-900 text-sm">Member ID Card Preview</h4>
+        <button onclick="document.getElementById('adminCardViewModal').classList.add('hidden')" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <div id="adminCardViewWrapper"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="downloadCardPng('adminCardViewWrapper')" class="bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl">Download PNG</button>
+        <button onclick="printCard('adminCardViewWrapper')" class="bg-slate-800 text-white text-xs font-bold py-2.5 rounded-xl">Print ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING MAIN PAGE CHATBOT WIDGET ==================== -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <!-- Chat Window -->
+    <div id="bjfChatWindow" class="hidden mb-3 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+      <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-amber-400 text-emerald-950 font-black text-xs flex items-center justify-center">BJF</div>
+          <div>
+            <h4 class="text-xs font-extrabold">BJF Sahayak Chatbot</h4>
+            <p class="text-[10px] text-emerald-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online • Ask in English or Bengali</p>
+          </div>
+        </div>
+        <button onclick="toggleChatWidget()" class="text-white/80 hover:text-white text-sm font-bold">✕</button>
+      </div>
+
+      <div id="chatMessagesBox" class="p-3.5 h-72 overflow-y-auto space-y-2.5 bg-slate-50 text-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-sm">
+          Namaskar! Welcome to <strong>Budhia Janakalyan Foundation</strong>. How can I help you today?
+        </div>
+      </div>
+
+      <!-- Quick Questions -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+        <button onclick="askBotQuick('How to join as a member?')" class="text-[10px] font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200">Join Member</button>
+        <button onclick="askBotQuick('Donation bank account & UPI?')" class="text-[10px] font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200">Donate / Bank</button>
+        <button onclick="askBotQuick('How to download ID card?')" class="text-[10px] font-bold bg-blue-50 text-blue-800 hover:bg-blue-100 px-2.5 py-1 rounded-full border border-blue-200">ID Card</button>
+        <button onclick="askBotQuick('What are your objectives?')" class="text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 px-2.5 py-1 rounded-full">12 Objectives</button>
+      </div>
+
+      <form id="chatInputForm" class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input type="text" id="chatUserInput" placeholder="Type your question..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-xl">Send</button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button onclick="toggleChatWidget()" class="ml-auto bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-3 rounded-full shadow-xl border-2 border-amber-400 flex items-center gap-2 transition transform hover:scale-105">
+      <svg class="w-5 h-5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      <span class="text-xs font-extrabold">Ask BJF Assistant</span>
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer id="connect" class="bg-slate-900 text-slate-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">BJF</div>
+            <div>
+              <h3 class="text-white font-extrabold text-base">Budhia Janakalyan Foundation</h3>
+              <p class="text-xs text-emerald-400">Promoting Social Welfare</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Working tirelessly for education from KG to PG, youth skill development, free medical and diagnostic care, animal welfare, disaster relief, and shelter for the vulnerable.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider">Quick Links & Portals</h4>
+          <div class="flex flex-col space-y-2 text-xs">
+            <button onclick="openJoinPage()" class="text-left text-amber-400 hover:underline font-bold">→ Join Member (Registration Page)</button>
+            <button onclick="openPortalModal('member')" class="text-left text-emerald-400 hover:underline font-bold">→ Member Login & ID Card</button>
+            <button onclick="openPortalModal('admin')" class="text-left text-slate-300 hover:underline font-bold">→ Admin Panel (Members, Events & Bank)</button>
+            <a href="mailto:Support.bjf@gmail.com" class="text-slate-300 hover:text-white font-semibold">✉ Support.bjf@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 bg-slate-800/70 p-4 rounded-2xl border border-slate-700">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EFSW7jDW1%2F&color=064e3b&bgcolor=ffffff"
+            alt="Facebook Barcode"
+            class="w-20 h-20 rounded-lg bg-white p-1 shrink-0"
+          />
+          <div class="space-y-1.5">
+            <h4 class="text-white font-bold text-sm">Follow Our Work</h4>
+            <p class="text-[11px] text-slate-400">Scan QR or visit our official Facebook page.</p>
+            <a href="https://www.facebook.com/share/1EFSW7jDW1/" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-400 hover:text-blue-300 underline">
+              facebook.com/share/1EFSW7jDW1 →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 Budhia Janakalyan Foundation. All Rights Reserved.</p>
+        <p>Official Email: Support.bjf@gmail.com</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzttkUkgpoWYPeIXLxcs-cfTF-4ICo-Mvn7x2uQCcC8OVokkQqsl1D3j3Z-tVxJ1EcD/exec";
+    const STORAGE_KEY = "bjf_registered_members_v1";
+    const EVENTS_STORAGE_KEY = "bjf_events_gallery_v1";
+    const BANK_STORAGE_KEY = "bjf_donation_bank_v1";
+    const ADMIN_EMAIL = "Support.bjf@gmail.com";
+    const ADMIN_PASS = "admin123";
+
+    let uploadedPhotoDataUrl = "";
+    let currentPaymentMode = "full";
+
+    // ==================== PAGE NAVIGATION (MAIN HOME vs JOIN MEMBER PAGE) ====================
+    function openJoinPage() {
+      document.getElementById("mainHomeView").classList.add("hidden");
+      document.getElementById("joinMemberPageView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      generateDonationQr();
+    }
+
+    function showMainHome() {
+      document.getElementById("joinMemberPageView").classList.add("hidden");
+      document.getElementById("mainHomeView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text);
+      alert(msg || "Copied!");
+    }
+
+    // ==================== BANK ACCOUNT & DONATION QR MANAGEMENT ====================
+    function getBankDetails() {
+      try {
+        return JSON.parse(localStorage.getItem(BANK_STORAGE_KEY)) || {
+          accName: "BUDHIA JANAKALYAN FOUNDATION",
+          bankName: "State Bank of India (English Bazar, Malda)",
+          accNo: "4200123456789",
+          ifsc: "SBIN0000129",
+          upiId: "Support.bjf@okicici"
+        };
+      } catch {
+        return {
+          accName: "BUDHIA JANAKALYAN FOUNDATION",
+          bankName: "State Bank of India (English Bazar, Malda)",
+          accNo: "4200123456789",
+          ifsc: "SBIN0000129",
+          upiId: "Support.bjf@okicici"
+        };
+      }
+    }
+
+    function renderBankDetails() {
+      const b = getBankDetails();
+      document.getElementById("dispAccName").textContent = b.accName;
+      document.getElementById("dispBankName").textContent = b.bankName;
+      document.getElementById("dispAccNo").textContent = b.accNo;
+      document.getElementById("dispIfsc").textContent = b.ifsc;
+      document.getElementById("dispUpiId").textContent = b.upiId;
+      updateMainDonationQr();
+    }
+
+    function buildPaymentQrUrl(amount, noteText) {
+      const b = getBankDetails();
+      const cleanAmt = Math.max(0, Number(amount || 0));
+      const upiUri = `upi://pay?pa=${encodeURIComponent(b.upiId)}&pn=${encodeURIComponent(b.accName)}&am=${cleanAmt}&cu=INR&tn=${encodeURIComponent(noteText || "BJF Donation")}`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}&color=064e3b`;
+    }
+
+    function updateMainDonationQr() {
+      const amt = Math.max(1, Number(document.getElementById("mainDonateAmtInput").value || 500));
+      document.getElementById("mainQrLabel").textContent = `Scan to Pay ₹${amt}`;
+      document.getElementById("mainDonationQrImg").src = buildPaymentQrUrl(amt, "BJF Public Donation");
+    }
+
+    document.getElementById("adminBankForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const updated = {
+        accName: document.getElementById("editBankAccName").value.trim(),
+        bankName: document.getElementById("editBankName").value.trim(),
+        accNo: document.getElementById("editBankAccNo").value.trim(),
+        ifsc: document.getElementById("editBankIfsc").value.trim(),
+        upiId: document.getElementById("editBankUpi").value.trim()
+      };
+      localStorage.setItem(BANK_STORAGE_KEY, JSON.stringify(updated));
+      renderBankDetails();
+      generateDonationQr();
+      alert("Donation Bank Account & UPI QR Barcode updated!");
+    });
+
+    // ==================== EVENTS PHOTO & VIDEO GALLERY ====================
+    function getEventsList() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(EVENTS_STORAGE_KEY));
+        if (saved && saved.length > 0) return saved;
+      } catch {}
+      return [
+        {
+          id: "evt_default_1",
+          title: "Free Farmer Assistance & Digital Seva Camp",
+          dateLoc: "Budhia, English Bazar, Malda",
+          mediaType: "photo",
+          mediaUrl: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80",
+          desc: "Helping rural families and farmers with government schemes, education guidance, and community welfare support."
+        },
+        {
+          id: "evt_default_2",
+          title: "Community Health & Nutrition Relief Drive",
+          dateLoc: "Budhia Janakalyan Foundation",
+          mediaType: "photo",
+          mediaUrl: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80",
+          desc: "Providing nutritious food packets, medical checkups, and essential aid to underprivileged children and elderly residents."
+        }
+      ];
+    }
+
+    function saveEventsList(list) {
+      localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getYoutubeEmbedUrl(url) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    function renderEventsGallery() {
+      const events = getEventsList();
+      const grid = document.getElementById("eventsGalleryGrid");
+      const adminList = document.getElementById("adminEventsList");
+
+      grid.innerHTML = events.map(ev => {
+        let mediaHtml = "";
+        if (ev.mediaType === "photo") {
+          mediaHtml = `<img src="${ev.mediaUrl}" alt="${ev.title}" class="w-full h-52 object-cover" />`;
+        } else if (ev.mediaType === "video_file") {
+          mediaHtml = `<video src="${ev.mediaUrl}" controls class="w-full h-52 object-cover bg-black"></video>`;
+        } else {
+          const ytEmbed = getYoutubeEmbedUrl(ev.mediaUrl);
+          if (ytEmbed) {
+            mediaHtml = `<iframe src="${ytEmbed}" class="w-full h-52" frameborder="0" allowfullscreen></iframe>`;
+          } else {
+            mediaHtml = `<div class="w-full h-52 bg-slate-900 text-white flex flex-col items-center justify-center p-4 text-center">
+              <span class="text-xs font-bold text-amber-300 mb-2">Event Video Link</span>
+              <a href="${ev.mediaUrl}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 px-4 py-2 rounded-lg text-xs font-bold">Watch Video ↗</a>
+            </div>`;
+          }
+        }
+
+        return `
+          <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            ${mediaHtml}
+            <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <span class="text-[11px] font-bold text-emerald-700">${ev.dateLoc}</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1">${ev.title}</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${ev.desc || ""}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (adminList) {
+        adminList.innerHTML = events.map(ev => `
+          <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase text-emerald-700">${ev.mediaType}</span>
+              <p class="font-extrabold text-slate-900 truncate">${ev.title}</p>
+              <p class="text-slate-500 truncate">${ev.dateLoc}</p>
+            </div>
+            <button onclick="deleteEventItem('${ev.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-2.5 py-1.5 rounded-lg shrink-0">Delete</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    function toggleEventMediaInput() {
+      const type = document.getElementById("eventMediaType").value;
+      const fileBox = document.getElementById("eventFileBox");
+      const linkBox = document.getElementById("eventLinkBox");
+      if (type === "video_link") {
+        fileBox.classList.add("hidden");
+        linkBox.classList.remove("hidden");
+      } else {
+        linkBox.classList.add("hidden");
+        fileBox.classList.remove("hidden");
+      }
+    }
+
+    document.getElementById("adminEventForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("eventTitleInput").value.trim();
+      const dateLoc = document.getElementById("eventDateLocInput").value.trim();
+      const mediaType = document.getElementById("eventMediaType").value;
+      const desc = document.getElementById("eventDescInput").value.trim();
+
+      const addAndRefresh = (mediaUrl) => {
+        const list = getEventsList();
+        list.unshift({
+          id: "evt_" + Date.now(),
+          title,
+          dateLoc,
+          mediaType,
+          mediaUrl,
+          desc
+        });
+        saveEventsList(list);
+        renderEventsGallery();
+        document.getElementById("adminEventForm").reset();
+        toggleEventMediaInput();
+        alert("Event published to main page!");
+      };
+
+      if (mediaType === "video_link") {
+        const url = document.getElementById("eventVideoUrlInput").value.trim();
+        if (!url) return alert("Please enter a valid video URL.");
+        addAndRefresh(url);
+      } else {
+        const fileInput = document.getElementById("eventMediaFile");
+        const file = fileInput.files[0];
+        if (!file) return alert("Please select a photo or video file.");
+
+        if (mediaType === "photo") {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const canvas = document.createElement("canvas");
+              const maxW = 800;
+              const scale = Math.min(1, maxW / img.width);
+              canvas.width = img.width * scale;
+              canvas.height = img.height * scale;
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              addAndRefresh(canvas.toDataURL("image/jpeg", 0.8));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            addAndRefresh(ev.target.result);
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    });
+
+    function deleteEventItem(id) {
+      if (!confirm("Delete this event from gallery?")) return;
+      const updated = getEventsList().filter(x => x.id !== id);
+      saveEventsList(updated);
+      renderEventsGallery();
+    }
+
+    // ==================== MAIN PAGE CHATBOT LOGIC ====================
+    function toggleChatWidget() {
+      document.getElementById("bjfChatWindow").classList.toggle("hidden");
+    }
+
+    function appendChatMessage(sender, text) {
+      const box = document.getElementById("chatMessagesBox");
+      const div = document.createElement("div");
+      if (sender === "user") {
+        div.className = "bg-emerald-700 text-white rounded-2xl rounded-tr-none p-2.5 ml-8 shadow-sm";
+        div.textContent = text;
+      } else {
+        div.className = "bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 mr-6 text-slate-700 shadow-sm";
+        div.innerHTML = text;
+      }
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      const bank = getBankDetails();
+
+      if (q.includes("join") || q.includes("member") || q.includes("register") || q.includes("form")) {
+        return `To become a member, click the <strong>Join Member</strong> button at the top. After submitting the form, you will get your <strong>Login ID (Email)</strong>, <strong>Password (Mobile No.)</strong>, and instant <strong>ID Card</strong>. <br><button onclick="openJoinPage()" class="mt-2 bg-emerald-700 text-white px-2.5 py-1 rounded text-[11px] font-bold">Open Join Member Page →</button>`;
+      }
+      if (q.includes("donat") || q.includes("bank") || q.includes("account") || q.includes("upi") || q.includes("qr") || q.includes("pay")) {
+        return `You can donate via Bank Transfer or UPI Barcode:<br>• <strong>A/C Name:</strong> ${bank.accName}<br>• <strong>A/C No:</strong> ${bank.accNo}<br>• <strong>IFSC:</strong> ${bank.ifsc}<br>• <strong>UPI ID:</strong> ${bank.upiId}<br><a href="#donation-main" onclick="showMainHome()" class="inline-block mt-1.5 text-emerald-700 font-bold underline">Go to Donation Barcode →</a>`;
+      }
+      if (q.includes("id card") || q.includes("login") || q.includes("password") || q.includes("due")) {
+        return `Click <strong>Member Login</strong> and sign in using your registered <strong>Email ID</strong> and <strong>Mobile Number</strong> as password to view your Paid/Due amount and download your official ID Card.`;
+      }
+      if (q.includes("objective") || q.includes("work") || q.includes("about")) {
+        return `Budhia Janakalyan Foundation works across 12 core social welfare objectives: KG to PG education, youth skill training, hospitals & animal care, free food & disaster relief, sports, veteran support, and shelters for the elderly & destitute.`;
+      }
+      if (q.includes("contact") || q.includes("email") || q.includes("facebook")) {
+        return `Official Email: <strong>Support.bjf@gmail.com</strong><br>Follow us on <a href="https://www.facebook.com/share/1EFSW7jDW1/" target="_blank" class="text-blue-600 font-bold underline">Facebook</a>.`;
+      }
+      return `Thank you for reaching out to <strong>Budhia Janakalyan Foundation</strong>! You can register via <strong>Join Member</strong>, donate via our <strong>UPI Barcode</strong>, or email us at <strong>Support.bjf@gmail.com</strong>.`;
+    }
+
+    function askBotQuick(text) {
+      appendChatMessage("user", text);
+      setTimeout(() => appendChatMessage("bot", getBotReply(text)), 250);
+    }
+
+    document.getElementById("chatInputForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("chatUserInput");
+      const text = input.value.trim();
+      if (!text) return;
+      appendChatMessage("user", text);
+      input.value = "";
+      setTimeout(() => appendChatMessage("bot", getBotReply(text)), 300);
+    });
+
+    // ==================== MEMBER REGISTRY & DONATION CALCULATOR ====================
+    function getMembers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMembers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function generateNextMemberId() {
+      const list = getMembers();
+      return "BJKF-" + String(list.length + 1).padStart(4, "0");
+    }
+
+    function setQuickDonation(amt) {
+      document.getElementById("donationTotalAmount").value = amt;
+      recalculateDonation();
+    }
+
+    function setPaymentMode(mode) {
+      currentPaymentMode = mode;
+      const btnFull = document.getElementById("btnPayFull");
+      const btnPartial = document.getElementById("btnPayPartial");
+      const payInput = document.getElementById("donationPayAmount");
+      const helper = document.getElementById("payModeHelper");
+
+      if (mode === "full") {
+        btnFull.className = "py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-emerald-700 bg-emerald-700 text-white shadow-sm transition";
+        btnPartial.className = "py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-amber-500 transition";
+        payInput.readOnly = true;
+        payInput.className = "w-full rounded-xl border-2 border-emerald-500 bg-emerald-50/70 px-4 py-3 text-base font-extrabold text-emerald-900 focus:outline-none";
+        helper.textContent = "Paying 100% of total donation amount";
+      } else {
+        btnPartial.className = "py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-amber-500 bg-amber-500 text-emerald-950 shadow-sm transition";
+        btnFull.className = "py-3 px-3 rounded-xl text-xs font-extrabold border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-600 transition";
+        payInput.readOnly = false;
+        payInput.className = "w-full rounded-xl border-2 border-amber-500 bg-white px-4 py-3 text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500";
+        helper.textContent = "Enter partial amount to pay now; remaining shows in Due Box";
+        const total = Math.max(0, Number(document.getElementById("donationTotalAmount").value || 0));
+        if (Number(payInput.value) >= total && total > 0) {
+          payInput.value = Math.floor(total / 2);
+        }
+      }
+      recalculateDonation();
+    }
+
+    function recalculateDonation() {
+      const total = Math.max(0, Number(document.getElementById("donationTotalAmount").value || 0));
+      const payInput = document.getElementById("donationPayAmount");
+      let pay = Math.max(0, Number(payInput.value || 0));
+
+      if (currentPaymentMode === "full") {
+        pay = total;
+        payInput.value = total;
+      } else if (pay > total) {
+        pay = total;
+        payInput.value = total;
+      }
+
+      const due = Math.max(0, total - pay);
+      const dueInput = document.getElementById("donationDueAmount");
+      const dueBadge = document.getElementById("dueStatusBadge");
+      const dueHelper = document.getElementById("dueHelperText");
+
+      dueInput.value = due;
+
+      if (due > 0) {
+        dueInput.className = "w-full rounded-xl border-2 border-rose-400 bg-rose-50 px-4 py-3 text-base font-extrabold text-rose-700";
+        dueBadge.className = "absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-extrabold bg-rose-600 text-white px-2 py-0.5 rounded-full";
+        dueBadge.textContent = "DUE PENDING";
+        dueHelper.className = "block text-[11px] font-bold text-rose-600 mt-1";
+        dueHelper.textContent = `₹${due} remaining due after paying ₹${pay}`;
+      } else {
+        dueInput.className = "w-full rounded-xl border-2 border-slate-300 bg-slate-100 px-4 py-3 text-base font-extrabold text-slate-700";
+        dueBadge.className = "absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full";
+        dueBadge.textContent = "NO DUE";
+        dueHelper.className = "block text-[11px] text-slate-500 mt-1";
+        dueHelper.textContent = "Full amount settled";
+      }
+
+      generateDonationQr();
+    }
+
+    function generateDonationQr() {
+      const pay = Math.max(0, Number(document.getElementById("donationPayAmount").value || 0));
+      const due = Math.max(0, Number(document.getElementById("donationDueAmount").value || 0));
+      const memberName = (document.getElementById("fullName").value || "Member").trim();
+
+      document.getElementById("qrPayAmountLabel").textContent = `Pay: ₹${pay}`;
+      document.getElementById("qrDueAmountLabel").textContent = `Due: ₹${due}`;
+      document.getElementById("donationPayQrImg").src = buildPaymentQrUrl(pay, `BJF Donation - ${memberName}`);
+    }
+
+    function resetFormAndDonation() {
+      clearPhoto();
+      setTimeout(() => {
+        document.getElementById("donationTotalAmount").value = 100;
+        setPaymentMode("full");
+      }, 20);
+    }
+
+    document.getElementById("memberPhoto").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("photoFileName").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240;
+          canvas.height = 280;
+          const ctx = canvas.getContext("2d");
+          const scale = Math.max(240 / img.width, 280 / img.height);
+          ctx.drawImage(img, (240 - img.width * scale) / 2, (280 - img.height * scale) / 2, img.width * scale, img.height * scale);
+          uploadedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+
+          const previewImg = document.getElementById("photoPreviewImg");
+          previewImg.src = uploadedPhotoDataUrl;
+          previewImg.classList.remove("hidden");
+          document.getElementById("photoPlaceholder").classList.add("hidden");
+          document.getElementById("removePhotoBtn").classList.remove("hidden");
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function clearPhoto() {
+      uploadedPhotoDataUrl = "";
+      document.getElementById("memberPhoto").value = "";
+      document.getElementById("photoPreviewImg").src = "";
+      document.getElementById("photoPreviewImg").classList.add("hidden");
+      document.getElementById("photoPlaceholder").classList.remove("hidden");
+      document.getElementById("removePhotoBtn").classList.add("hidden");
+      document.getElementById("photoFileName").textContent = "Accepted formats: JPG, PNG";
+    }
+
+    function buildIdCardHTML(m) {
+      const fee = Number(m.fee || 0);
+      const paid = Number(m.paid || 0);
+      const due = Math.max(0, fee - paid);
+      const isPaymentReceived = paid > 0 && due === 0;
+
+      const fallbackAvatar = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'><rect width='120' height='140' fill='%23e2e8f0'/><circle cx='60' cy='50' r='22' fill='%2394a3b8'/><path d='M25 125c0-20 16-35 35-35s35 15 35 35' fill='%2394a3b8'/></svg>";
+      const photoSrc = m.photoBase64 || fallbackAvatar;
+      const fullAddress = `Vill: ${m.village}, PO: ${m.po}, PS: ${m.ps}, Block: ${m.block}, Dist: ${m.district} - ${m.pin}`;
+      const qrData = encodeURIComponent(`BJF ID:${m.memberId} | ${m.name} | Paid:Rs.${paid} | Due:Rs.${due}`);
+
+      const paymentBadgeHtml = isPaymentReceived
+        ? `<div class="inline-flex items-center gap-1 bg-emerald-100 border border-emerald-500 text-emerald-900 text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider"><span>✔ PAYMENT RECEIVED (₹${paid})</span></div>`
+        : paid > 0
+        ? `<div class="inline-flex items-center gap-1 bg-amber-100 border border-amber-400 text-amber-900 text-[9px] font-extrabold px-2 py-0.5 rounded uppercase"><span>PAID: ₹${paid} | DUE: ₹${due}</span></div>`
+        : `<div class="inline-flex items-center gap-1 bg-rose-100 border border-rose-300 text-rose-800 text-[9px] font-bold px-2 py-0.5 rounded uppercase"><span>DUE: ₹${due}</span></div>`;
+
+      return `
+        <div class="id-card-box bg-white rounded-2xl border-2 border-emerald-800 overflow-hidden shadow-lg mx-auto max-w-[420px] relative">
+          <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white px-4 py-3 flex items-center justify-between border-b-4 border-amber-400">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-amber-400 text-emerald-950 font-black text-sm flex items-center justify-center shadow">BJF</div>
+              <div>
+                <h4 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase leading-tight">Budhia Janakalyan Foundation</h4>
+                <p class="text-[10px] text-emerald-200">Social Welfare & Community Development</p>
+              </div>
+            </div>
+            <span class="text-[9px] font-extrabold bg-white/15 border border-white/25 px-2 py-0.5 rounded uppercase">ID Card</span>
+          </div>
+          <div class="p-4 bg-gradient-to-b from-emerald-50/40 to-white">
+            <div class="flex gap-3.5 items-start">
+              <div class="shrink-0 text-center space-y-1.5">
+                <div class="w-20 h-24 rounded-lg border-2 border-emerald-700 bg-slate-100 overflow-hidden shadow-sm mx-auto">
+                  <img src="${photoSrc}" alt="Member Photo" class="w-full h-full object-cover" />
+                </div>
+                <div class="bg-emerald-900 text-amber-300 text-[10px] font-extrabold px-2 py-0.5 rounded tracking-wider">${m.memberId}</div>
+              </div>
+              <div class="flex-1 min-w-0 space-y-1 text-[11px]">
+                <div class="border-b border-slate-200 pb-1 flex items-center justify-between gap-1">
+                  <div class="min-w-0">
+                    <p class="text-sm font-extrabold text-slate-900 uppercase truncate">${m.name}</p>
+                    <p class="text-[10px] font-bold text-emerald-700 uppercase">${m.memberType}</p>
+                  </div>
+                  ${m.bloodGroup ? `<span class="text-[10px] font-extrabold bg-rose-100 text-rose-800 px-1.5 py-0.5 rounded shrink-0">${m.bloodGroup}</span>` : ""}
+                </div>
+                <p class="text-slate-700"><span class="font-bold text-slate-900">C/O:</span> ${m.guardian}</p>
+                <p class="text-slate-700"><span class="font-bold text-slate-900">DOB / Gender:</span> ${m.dob} (${m.gender})</p>
+                <p class="text-slate-700"><span class="font-bold text-slate-900">Mobile:</span> ${m.mobile}</p>
+                <p class="text-slate-700 leading-snug"><span class="font-bold text-slate-900">Address:</span> ${fullAddress}</p>
+                <div class="pt-1">${paymentBadgeHtml}</div>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-dashed border-slate-300 flex items-end justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=90x90&data=${qrData}&color=064e3b" alt="Verify QR" class="w-11 h-11 rounded border border-slate-200 p-0.5 bg-white" />
+                <div class="text-[9px] text-slate-500 leading-tight">
+                  <p class="font-bold text-slate-700">Issued: ${m.issueDate}</p>
+                  <p>Email: Support.bjf@gmail.com</p>
+                  <p>Scan QR to verify status</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="w-20 border-b border-slate-400 mb-0.5 ml-auto"></div>
+                <p class="text-[9px] font-bold text-emerald-900">Authorized Signatory</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadCardPng(wrapperId) {
+      const cardEl = document.getElementById(wrapperId).querySelector(".id-card-box");
+      if (!cardEl) return;
+      html2canvas(cardEl, { scale: 2, useCORS: true }).then((canvas) => {
+        const link = document.createElement("a");
+        link.download = `BJF_Member_ID_Card.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      });
+    }
+
+    function printCard(wrapperId) {
+      const cardEl = document.getElementById(wrapperId).querySelector(".id-card-box");
+      if (!cardEl) return;
+      const oldZone = document.getElementById("activePrintZone");
+      if (oldZone) oldZone.removeAttribute("id");
+      cardEl.id = "activePrintZone";
+      window.print();
+    }
+
+    document.getElementById("memberForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!uploadedPhotoDataUrl) {
+        alert("Please attach a member passport photo before submitting.");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const submitSpinner = document.getElementById("submitSpinner");
+
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "Registering...";
+      submitSpinner.classList.remove("hidden");
+
+      const memberId = generateNextMemberId();
+      const todayStr = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const totalDonation = Math.max(0, Number(document.getElementById("donationTotalAmount").value || 0));
+      const payNow = Math.max(0, Number(document.getElementById("donationPayAmount").value || 0));
+      const dueAmt = Math.max(0, totalDonation - payNow);
+
+      const newMember = {
+        memberId,
+        name: document.getElementById("fullName").value.trim(),
+        gender: document.getElementById("gender").value,
+        guardian: document.getElementById("careOf").value.trim(),
+        dob: document.getElementById("dob").value,
+        village: document.getElementById("village").value.trim(),
+        po: document.getElementById("postOffice").value.trim(),
+        ps: document.getElementById("policeStation").value.trim(),
+        block: document.getElementById("block").value.trim(),
+        district: document.getElementById("district").value.trim(),
+        pin: document.getElementById("pinCode").value.trim(),
+        mobile: document.getElementById("mobileNo").value.trim(),
+        email: document.getElementById("emailId").value.trim().toLowerCase(),
+        memberType: document.getElementById("memberType").value,
+        bloodGroup: document.getElementById("bloodGroup").value,
+        occupation: document.getElementById("occupation").value.trim(),
+        fee: totalDonation,
+        paid: payNow,
+        issueDate: todayStr,
+        photoBase64: uploadedPhotoDataUrl
+      };
+
+      const members = getMembers();
+      members.push(newMember);
+      saveMembers(members);
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(newMember)
+        });
+      } catch (err) {}
+
+      document.getElementById("credMemberNo").textContent = newMember.memberId;
+      document.getElementById("credEmail").textContent = newMember.email;
+      document.getElementById("credPassword").textContent = newMember.mobile;
+      document.getElementById("modalTotalFee").textContent = `₹${totalDonation}`;
+      document.getElementById("modalPaidAmt").textContent = `₹${payNow}`;
+      document.getElementById("modalDueAmt").textContent = `₹${dueAmt}`;
+      document.getElementById("modalPayQr").src = buildPaymentQrUrl(payNow, `${newMember.memberId} - ${newMember.name}`);
+      document.getElementById("successCardWrapper").innerHTML = buildIdCardHTML(newMember);
+
+      const subject = encodeURIComponent(`New Member (${newMember.memberId}): ${newMember.name}`);
+      const body = encodeURIComponent(`Member ID: ${newMember.memberId}
+Name: ${newMember.name}
+Login ID (Email): ${newMember.email}
+Password (Mobile): ${newMember.mobile}
+Total Donation: Rs.${totalDonation} | Paid: Rs.${payNow} | Due: Rs.${dueAmt}`);
+      document.getElementById("mailtoFallback").href = `mailto:Support.bjf@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById("successModal").classList.remove("hidden");
+      document.getElementById("memberForm").reset();
+      resetFormAndDonation();
+
+      submitBtn.disabled = false;
+      submitBtnText.textContent = "Submit & Generate ID Card";
+      submitSpinner.classList.add("hidden");
+    });
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.add("hidden");
+    }
+
+    // ==================== PORTAL & ADMIN PANEL LOGIC ====================
+    function openPortalModal(tab) {
+      document.getElementById("portalModal").classList.remove("hidden");
+      switchPortalTab(tab);
+    }
+
+    function closePortalModal() {
+      document.getElementById("portalModal").classList.add("hidden");
+    }
+
+    function switchPortalTab(tab) {
+      const memberView = document.getElementById("memberPanelView");
+      const adminView = document.getElementById("adminPanelView");
+      const tabMemberBtn = document.getElementById("tabMemberBtn");
+      const tabAdminBtn = document.getElementById("tabAdminBtn");
+
+      if (tab === "member") {
+        memberView.classList.remove("hidden");
+        adminView.classList.add("hidden");
+        tabMemberBtn.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-emerald-600 text-white";
+        tabAdminBtn.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-slate-800 text-slate-300 hover:text-white";
+      } else {
+        adminView.classList.remove("hidden");
+        memberView.classList.add("hidden");
+        tabAdminBtn.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-amber-400 text-slate-950";
+        tabMemberBtn.className = "px-4 py-1.5 rounded-lg text-xs font-extrabold transition bg-slate-800 text-slate-300 hover:text-white";
+      }
+    }
+
+    function switchAdminSubTab(sub) {
+      document.getElementById("adminSubMembers").classList.toggle("hidden", sub !== "members");
+      document.getElementById("adminSubEvents").classList.toggle("hidden", sub !== "events");
+      document.getElementById("adminSubBank").classList.toggle("hidden", sub !== "bank");
+
+      document.getElementById("subTabMembersBtn").className = sub === "members" ? "text-xs font-extrabold px-3 py-2 rounded-lg bg-emerald-700 text-white" : "text-xs font-extrabold px-3 py-2 rounded-lg bg-slate-100 text-slate-700";
+      document.getElementById("subTabEventsBtn").className = sub === "events" ? "text-xs font-extrabold px-3 py-2 rounded-lg bg-emerald-700 text-white" : "text-xs font-extrabold px-3 py-2 rounded-lg bg-slate-100 text-slate-700";
+      document.getElementById("subTabBankBtn").className = sub === "bank" ? "text-xs font-extrabold px-3 py-2 rounded-lg bg-emerald-700 text-white" : "text-xs font-extrabold px-3 py-2 rounded-lg bg-slate-100 text-slate-700";
+
+      if (sub === "bank") {
+        const b = getBankDetails();
+        document.getElementById("editBankAccName").value = b.accName;
+        document.getElementById("editBankName").value = b.bankName;
+        document.getElementById("editBankAccNo").value = b.accNo;
+        document.getElementById("editBankIfsc").value = b.ifsc;
+        document.getElementById("editBankUpi").value = b.upiId;
+      }
+    }
+
+    // Member Login
+    document.getElementById("memberLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const emailInput = document.getElementById("loginMemberEmail").value.trim().toLowerCase();
+      const mobileInput = document.getElementById("loginMemberMobile").value.trim();
+      const errEl = document.getElementById("memberLoginError");
+
+      const found = getMembers().find(m => m.email.toLowerCase() === emailInput && m.mobile === mobileInput);
+      if (!found) {
+        errEl.textContent = "Invalid Email ID or Mobile Number. Please register first or check your credentials.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+      document.getElementById("memberLoginBox").classList.add("hidden");
+      document.getElementById("memberDashboardBox").classList.remove("hidden");
+
+      const fee = Number(found.fee || 0);
+      const paid = Number(found.paid || 0);
+      const due = Math.max(0, fee - paid);
+
+      document.getElementById("dashMemberName").textContent = `${found.name} (${found.memberId})`;
+      document.getElementById("dashTotalFee").textContent = `₹${fee}`;
+      document.getElementById("dashPaidAmount").textContent = `₹${paid}`;
+      document.getElementById("dashDueAmount").textContent = `₹${due}`;
+      document.getElementById("dashPayStatus").textContent = (paid > 0 && due === 0) ? "✔ Payment Received" : (paid > 0 ? "Partial Paid" : "Due / Pending");
+
+      const duePayBox = document.getElementById("memberDuePayBox");
+      if (due > 0) {
+        duePayBox.classList.remove("hidden");
+        document.getElementById("dashDueQrAmt").textContent = `₹${due}`;
+        document.getElementById("dashDueQrImg").src = buildPaymentQrUrl(due, `Due Payment ${found.memberId}`);
+      } else {
+        duePayBox.classList.add("hidden");
+      }
+
+      document.getElementById("memberDashCardWrapper").innerHTML = buildIdCardHTML(found);
+    });
+
+    function logoutMember() {
+      document.getElementById("memberLoginForm").reset();
+      document.getElementById("memberDashboardBox").classList.add("hidden");
+      document.getElementById("memberLoginBox").classList.remove("hidden");
+    }
+
+    // Admin Login
+    document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("adminUserInput").value.trim();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      const errEl = document.getElementById("adminLoginError");
+
+      if (user.toLowerCase() === ADMIN_EMAIL.toLowerCase() && pass === ADMIN_PASS) {
+        errEl.classList.add("hidden");
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminDashboardBox").classList.remove("hidden");
+        renderAdminTable();
+        renderEventsGallery();
+      } else {
+        errEl.textContent = "Invalid Admin ID or Password.";
+        errEl.classList.remove("hidden");
+      }
+    });
+
+    function logoutAdmin() {
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminDashboardBox").classList.add("hidden");
+      document.getElementById("adminLoginBox").classList.remove("hidden");
+    }
+
+    function renderAdminTable() {
+      const members = getMembers();
+      const q = (document.getElementById("adminSearchInput").value || "").toLowerCase();
+
+      let totalFee = 0, totalPaid = 0, totalDue = 0;
+      members.forEach(m => {
+        const f = Number(m.fee || 0), p = Number(m.paid || 0);
+        totalFee += f;
+        totalPaid += p;
+        totalDue += Math.max(0, f - p);
+      });
+
+      document.getElementById("adminStatMembers").textContent = members.length;
+      document.getElementById("adminStatFee").textContent = `₹${totalFee}`;
+      document.getElementById("adminStatPaid").textContent = `₹${totalPaid}`;
+      document.getElementById("adminStatDue").textContent = `₹${totalDue}`;
+
+      const filtered = members.filter(m =>
+        m.name.toLowerCase().includes(q) || m.memberId.toLowerCase().includes(q) || m.email.toLowerCase().includes(q) || m.mobile.includes(q)
+      );
+
+      const tbody = document.getElementById("adminMembersTbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500">No members found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const f = Number(m.fee || 0), p = Number(m.paid || 0), d = Math.max(0, f - p);
+        const badge = (p > 0 && d === 0)
+          ? `<span class="bg-emerald-100 text-emerald-800 font-extrabold px-2 py-0.5 rounded-full text-[10px]">Payment Received</span>`
+          : (p > 0)
+          ? `<span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full text-[10px]">Partial Paid</span>`
+          : `<span class="bg-rose-100 text-rose-800 font-bold px-2 py-0.5 rounded-full text-[10px]">Due</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-extrabold text-emerald-800">${m.memberId}</td>
+            <td class="p-3">
+              <p class="font-bold text-slate-900">${m.name}</p>
+              <p class="text-[11px] text-slate-500">ID: ${m.email} | Pass: ${m.mobile}</p>
+            </td>
+            <td class="p-3 text-slate-600">${m.village}, ${m.district}</td>
+            <td class="p-3 font-bold">₹${f}</td>
+            <td class="p-3 font-bold text-emerald-700">₹${p}</td>
+            <td class="p-3 font-bold text-rose-600">₹${d}</td>
+            <td class="p-3">${badge}</td>
+            <td class="p-3 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="openAdminEditModal('${m.memberId}')" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-2.5 py-1 rounded text-[11px]">Update Fee</button>
+              <button onclick="adminViewMemberCard('${m.memberId}')" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-2.5 py-1 rounded text-[11px]">ID Card</button>
+              <button onclick="deleteMember('${m.memberId}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold px-2 py-1 rounded text-[11px]">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openAdminEditModal(memberId) {
+      const m = getMembers().find(x => x.memberId === memberId);
+      if (!m) return;
+      document.getElementById("editMemberIdHidden").value = m.memberId;
+      document.getElementById("editModalMemberTitle").textContent = `${m.name} (${m.memberId})`;
+      document.getElementById("editFeeInput").value = Number(m.fee || 100);
+      document.getElementById("editPaidInput").value = Number(m.paid || 0);
+      document.getElementById("adminEditModal").classList.remove("hidden");
+    }
+
+    function closeAdminEditModal() {
+      document.getElementById("adminEditModal").classList.add("hidden");
+    }
+
+    function markFullPaidQuick() {
+      const feeVal = Number(document.getElementById("editFeeInput").value || 0);
+      document.getElementById("editPaidInput").value = feeVal > 0 ? feeVal : 100;
+      if (feeVal === 0) document.getElementById("editFeeInput").value = 100;
+    }
+
+    async function saveAdminPaymentUpdate() {
+      const memberId = document.getElementById("editMemberIdHidden").value;
+      const newFee = Number(document.getElementById("editFeeInput").value || 0);
+      const newPaid = Number(document.getElementById("editPaidInput").value || 0);
+
+      const members = getMembers();
+      const idx = members.findIndex(x => x.memberId === memberId);
+      if (idx === -1) return;
+
+      members[idx].fee = newFee;
+      members[idx].paid = newPaid;
+      saveMembers(members);
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "updatePayment", ...members[idx] })
+        });
+      } catch (e) {}
+
+      closeAdminEditModal();
+      renderAdminTable();
+      alert(`Payment updated for ${members[idx].name}!`);
+    }
+
+    function adminViewMemberCard(memberId) {
+      const m = getMembers().find(x => x.memberId === memberId);
+      if (!m) return;
+      document.getElementById("adminCardViewWrapper").innerHTML = buildIdCardHTML(m);
+      document.getElementById("adminCardViewModal").classList.remove("hidden");
+    }
+
+    function deleteMember(memberId) {
+      if (!confirm("Are you sure you want to remove this member record?")) return;
+      saveMembers(getMembers().filter(x => x.memberId !== memberId));
+      renderAdminTable();
+    }
+
+    // Initialize Page on Load
+    renderBankDetails();
+    renderEventsGallery();
+    generateDonationQr();
+  </script>
+</body>
+</html>
